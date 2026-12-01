@@ -81,7 +81,7 @@
   <p>Open <a href="https://macchan.onrender.com/invite" target="_blank" rel="noopener">Add Macchan Bot to Discord</a> and choose how to add it.</p>
   <table class="os">
     <tr><th>Add to server</th><td>Adds the bot to a server. Everyone on the server can use it.</td></tr>
-    <tr><th>Add to My Apps</th><td>Adds the bot to your own account. You can use the main commands (<code>/dice</code> <code>/choice</code> <code>/echo</code> <code>/help</code> <code>/gacha</code> <code>/pcmake</code> <code>/insanity</code> <code>/table</code> <code>/char</code> <code>/profile</code>) even in servers without the bot and in DMs. <code>/table</code> and <code>/char</code> then use your own tables and your My Apps character.</td></tr>
+    <tr><th>Add to My Apps</th><td>Adds the bot to your own account. You can use the main commands (<code>/dice</code> <code>/choice</code> <code>/echo</code> <code>/help</code> <code>/gacha</code> <code>/pcmake</code> <code>/table</code> <code>/char</code> <code>/profile</code>) even in servers without the bot and in DMs. <code>/table</code> and <code>/char</code> then use your own tables and your My Apps character.</td></tr>
   </table>
   <p>User ID: <code>546059094537011211</code></p>
   <h3>Two ways to use it</h3>
@@ -184,10 +184,8 @@
   <table class="cmd">
     <thead><tr><th>Write</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td><code>/insanity kind:</code></td><td>CoC madness tables (temporary, indefinite, winter). The text exists in 日本語, English, 简体中文, 繁體中文 and 한국어, and appears in your language</td></tr>
-      <tr><td><code>一時的狂気</code> (also <code>一時的</code> <code>狂気表</code>)</td><td>Temporary insanity table (type the Japanese word)</td></tr>
-      <tr><td><code>不定の狂気</code> (also <code>不定</code> <code>長期的な狂気</code>)</td><td>Indefinite insanity table</td></tr>
-      <tr><td><code>冬の狂気</code> (also <code>冬狂気</code>)</td><td>Winter madness table</td></tr>
+      <tr><td><code>冬の狂気</code> (also <code>冬狂気</code>)</td><td>Winter madness table (type the Japanese word)</td></tr>
+      <tr><td><code>一時的狂気</code> (also <code>一時的</code> <code>狂気表</code>)<br><code>不定の狂気</code> (also <code>不定</code> <code>長期的な狂気</code>)</td><td>Not built in, out of respect for copyright. Make a <a href="#mytable">My Table</a> with the same name to roll it (it does not count toward your limit). If you have not made one yet, the bot tells you how</td></tr>
       <tr><td><code>/gacha kind:</code></td><td>One random pick from fortune (omikuji), horoscope, meal, colour or date</td></tr>
       <tr><td><code>おみくじ</code> <code>誕生日</code></td><td>Fortune slip and a random birthday (type the Japanese word)</td></tr>
     </tbody>
@@ -217,8 +215,11 @@
   </ol>
   <ul class="pts">
     <li>A table belongs to the person who made it. If you add the bot to My Apps, you can roll your tables in servers without the bot and in DMs.</li>
-    <li>If you give a table the same name as a built-in one (<code>一時的狂気</code> <code>不定の狂気</code> <code>冬の狂気</code> <code>おみくじ</code> <code>誕生日</code>), your table is rolled instead (handy for house-rule madness tables).</li>
+    <li>If you give a table the same name as a built-in one (<code>冬の狂気</code> <code>おみくじ</code> <code>誕生日</code>), your table is rolled instead (handy for house rules).</li>
+    <li><b>Temporary and indefinite insanity</b> are not built in, out of respect for copyright. On the My Tables page, use “Create from the 一時的狂気 template” or “Create from the 不定の狂気 template” and fill in the blanks from your rulebook. These two tables <b>do not count toward your limit</b> and allow up to 1,000 characters per item even on the free plan. Send <code>一時的狂気</code> or <code>不定の狂気</code> to roll them.</li>
+    <li>If you own the rulebook, use “Answer the rulebook quiz to use the default tables” on the My Tables page. Answer one question about the rulebook to use the <b>prepared default tables</b> as they are (you only need to answer once). Default tables do not use your storage.</li>
     <li>Put <code>【秘】</code> at the start of an entry to send that result only to the roller. Wrap text in <code>||like this||</code> to hide just that part. Delivery follows the <a href="#secret">secret roll</a> setting.</li>
+    <li>For each table you can choose <b>who can reveal secret results</b>: “the roller” (as before) or “only the table’s creator”. With the latter, the roller can see the result but cannot reveal it; the creator checks it with “👁 View” and reveals it with “🔓 Reveal” (handy for KP tables).</li>
     <li>Write <code>@サーバー主</code> in a result to notify the person who made the table.</li>
     <li>A server cannot have two tables with the same name.</li>
   </ul>
@@ -352,7 +353,6 @@
     <tbody>
       <tr><td><code>/dice expr: system:</code></td><td>Dice and maths (<a href="#dice">2</a>). Choose a BCDice system in <code>system</code> (<a href="#bcdice">4</a>)</td></tr>
       <tr><td><code>/secret content:</code></td><td>Secret rolls and secret messages (<a href="#secret">3</a>)</td></tr>
-      <tr><td><code>/insanity kind:</code></td><td>CoC madness tables (<a href="#tables">5</a>)</td></tr>
       <tr><td><code>/gacha kind:</code></td><td>Fortune, horoscope, meal, colour or date (<a href="#tables">5</a>)</td></tr>
       <tr><td><code>/choice items:</code> <code>/poll options:</code> <code>/echo text:</code></td><td>Random picks, polls and echo (<a href="#tables">5</a>)</td></tr>
       <tr><td><code>/table name: times:</code></td><td>Roll your own tables (<a href="#mytable">6</a>)</td></tr>
@@ -386,7 +386,7 @@
     <a class="btn sub" href="https://macchan.onrender.com/terms" target="_blank" rel="noopener">Terms of service (Japanese)</a>
     <a class="btn sub" href="https://macchan.onrender.com/privacy" target="_blank" rel="noopener">Privacy policy (Japanese)</a>
   </div>
-  <p class="updated">Last updated: 2026-11-22</p>
+  <p class="updated">Last updated: 2026-12-01</p>
 </section>
 </main>
 </div>

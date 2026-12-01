@@ -81,7 +81,7 @@
   <p>在 <a href="https://macchan.onrender.com/invite" target="_blank" rel="noopener">将 Macchan Bot 添加到 Discord</a> 中选择添加方式。</p>
   <table class="os">
     <tr><th>添加到服务器</th><td>把机器人加入服务器。服务器里的所有人都能使用。</td></tr>
-    <tr><th>添加到我的应用</th><td>添加到你自己的账号。在没有机器人的服务器或私信中也能使用主要指令（<code>/骰子</code> <code>/随机选择</code> <code>/代言</code> <code>/帮助</code> <code>/抽签</code> <code>/创建调查员</code> <code>/疯狂表</code> <code>/自定表</code> <code>/我的角色</code> <code>/个人设置</code>）。<code>/自定表</code> 和 <code>/我的角色</code> 使用的是你自己的表和“我的应用”用的角色。</td></tr>
+    <tr><th>添加到我的应用</th><td>添加到你自己的账号。在没有机器人的服务器或私信中也能使用主要指令（<code>/骰子</code> <code>/随机选择</code> <code>/代言</code> <code>/帮助</code> <code>/抽签</code> <code>/创建调查员</code> <code>/自定表</code> <code>/我的角色</code> <code>/个人设置</code>）。<code>/自定表</code> 和 <code>/我的角色</code> 使用的是你自己的表和“我的应用”用的角色。</td></tr>
   </table>
   <p>用户 ID：<code>546059094537011211</code></p>
   <h3>两种使用方式</h3>
@@ -184,10 +184,8 @@
   <table class="cmd">
     <thead><tr><th>写法</th><th>功能</th></tr></thead>
     <tbody>
-      <tr><td><code>/疯狂表 哪个表:</code></td><td>CoC 疯狂表（临时、不定、冬）。有 日本語·English·简体中文·繁體中文·한국어 的内容，会以掷骰者的语言显示</td></tr>
-      <tr><td><code>一時的狂気</code>（<code>一時的</code> <code>狂気表</code>）</td><td>临时疯狂表（用日文输入）</td></tr>
-      <tr><td><code>不定の狂気</code>（<code>不定</code> <code>長期的な狂気</code>）</td><td>不定疯狂表</td></tr>
-      <tr><td><code>冬の狂気</code>（<code>冬狂気</code>）</td><td>冬之疯狂表</td></tr>
+      <tr><td><code>冬の狂気</code>（<code>冬狂気</code>）</td><td>冬之疯狂表（用日文输入）</td></tr>
+      <tr><td><code>一時的狂気</code>（<code>一時的</code> <code>狂気表</code>）<br><code>不定の狂気</code>（<code>不定</code> <code>長期的な狂気</code>）</td><td>出于版权考虑，机器人中不内置。创建同名的<a href="#mytable">自定表</a>即可掷（不计入表的数量）。尚未创建时，机器人会告诉你创建方法</td></tr>
       <tr><td><code>/抽签 抽什么:</code></td><td>从御神签、占卜、吃什么、颜色、日期中随机抽一个</td></tr>
       <tr><td><code>おみくじ</code> <code>誕生日</code></td><td>御神签、随机生日（用日文输入）</td></tr>
     </tbody>
@@ -217,8 +215,11 @@
   </ol>
   <ul class="pts">
     <li>表属于创建者。添加到“我的应用”后，在没有机器人的服务器或私信里也能掷。</li>
-    <li>如果取与 <code>一時的狂気</code> <code>不定の狂気</code> <code>冬の狂気</code> <code>おみくじ</code> <code>誕生日</code> 相同的名字，会掷自定表而不是内置表（适合房规疯狂表等）。</li>
+    <li>如果取与 <code>冬の狂気</code> <code>おみくじ</code> <code>誕生日</code> 相同的名字，会掷自定表而不是内置表（适合房规等）。</li>
+    <li><b>临时疯狂·不定疯狂</b>出于版权考虑没有内置。请在自定表页面用「一時的狂気」「不定の狂気」的空白模板创建，并照规则书填入内容。这 2 个表<b>不计入表的数量</b>，免费版每项也可写到 1,000 字。发送 <code>一時的狂気</code> <code>不定の狂気</code> 即可掷。</li>
+    <li>拥有规则书的人，可在自定表页面点「回答规则书小测验，使用默认表」，答对一道关于规则书的题目后即可直接使用<b>准备好的默认表</b>（答对一次后不再询问）。默认表不占用你的容量。</li>
     <li>在条目开头加 <code>【秘】</code>，抽到该条目时结果只发给掷骰者。用 <code>||这里||</code> 包起来，可以只隐藏那一部分。发送方式与<a href="#secret">暗骰</a>设置相同。</li>
+    <li>每个表都可以选择<b>可以公开秘密结果的人</b>：「掷骰者」（与以前相同）或「仅表的创建者」。选后者时，掷骰者能看到结果但不能公开，由创建者用「👁 查看结果」确认后，再用「🔓 公开」公开（适合 KP 制作的表）。</li>
     <li>在结果中写 <code>@サーバー主</code>，会通知表的创建者。</li>
     <li>同一个服务器不能设置两个同名的表。</li>
   </ul>
@@ -352,7 +353,6 @@
     <tbody>
       <tr><td><code>/骰子 算式: 系统:</code></td><td>骰子·计算（<a href="#dice">2</a>）。可在 <code>系统</code> 中选择 BCDice 规则（<a href="#bcdice">4</a>）</td></tr>
       <tr><td><code>/密骰 内容:</code></td><td>暗骰·秘密消息（<a href="#secret">3</a>）</td></tr>
-      <tr><td><code>/疯狂表 哪个表:</code></td><td>CoC 疯狂表（<a href="#tables">5</a>）</td></tr>
       <tr><td><code>/抽签 抽什么:</code></td><td>御神签·占卜·吃什么·颜色·日期（<a href="#tables">5</a>）</td></tr>
       <tr><td><code>/随机选择 候选:</code> <code>/投票 选项:</code> <code>/代言 内容:</code></td><td>选择·投票·代言（<a href="#tables">5</a>）</td></tr>
       <tr><td><code>/自定表 表: 次数:</code></td><td>掷自定表（<a href="#mytable">6</a>）</td></tr>
@@ -386,7 +386,7 @@
     <a class="btn sub" href="https://macchan.onrender.com/terms" target="_blank" rel="noopener">使用条款（日文）</a>
     <a class="btn sub" href="https://macchan.onrender.com/privacy" target="_blank" rel="noopener">隐私政策（日文）</a>
   </div>
-  <p class="updated">最后更新：2026-11-22</p>
+  <p class="updated">最后更新：2026-12-01</p>
 </section>
 </main>
 </div>

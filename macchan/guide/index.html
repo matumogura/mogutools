@@ -78,7 +78,7 @@
   <p><a href="https://macchan.onrender.com/invite" target="_blank" rel="noopener">Macchan Bot を Discord に追加する</a> から、入れ方を選びます。</p>
   <table class="os">
     <tr><th>サーバーに追加</th><td>Bot をサーバーに入れます。サーバーのみんなが使えます。</td></tr>
-    <tr><th>マイアプリに追加</th><td>自分のアカウントに追加します。Bot のいないサーバーや DM でも、主なコマンド（<code>/ダイス</code> <code>/チョイス</code> <code>/代弁</code> <code>/ヘルプ</code> <code>/ガチャ</code> <code>/キャラ作成</code> <code>/狂気表</code> <code>/マイ表</code> <code>/マイキャラ</code> <code>/個人設定</code>）が使えます。<code>/マイ表</code> <code>/マイキャラ</code> は、自分の表・マイアプリ用のキャラクターが対象です。</td></tr>
+    <tr><th>マイアプリに追加</th><td>自分のアカウントに追加します。Bot のいないサーバーや DM でも、主なコマンド（<code>/ダイス</code> <code>/チョイス</code> <code>/代弁</code> <code>/ヘルプ</code> <code>/ガチャ</code> <code>/キャラ作成</code> <code>/マイ表</code> <code>/マイキャラ</code> <code>/個人設定</code>）が使えます。<code>/マイ表</code> <code>/マイキャラ</code> は、自分の表・マイアプリ用のキャラクターが対象です。</td></tr>
   </table>
   <p>ユーザーID：<code>546059094537011211</code></p>
   <h3>使い方は 2 通り</h3>
@@ -181,10 +181,8 @@
   <table class="cmd">
     <thead><tr><th>書き方</th><th>できること</th></tr></thead>
     <tbody>
-      <tr><td><code>/狂気表 どの表:</code></td><td>CoC の狂気表（一時的・不定・冬）。日本語・English・简体中文・繁體中文・한국어 の本文があり、振った方の言語で出ます</td></tr>
-      <tr><td><code>一時的狂気</code>（<code>一時的</code> <code>狂気表</code>）</td><td>一時的狂気表</td></tr>
-      <tr><td><code>不定の狂気</code>（<code>不定</code> <code>長期的な狂気</code>）</td><td>不定の狂気表</td></tr>
       <tr><td><code>冬の狂気</code>（<code>冬狂気</code>）</td><td>冬の狂気表</td></tr>
+      <tr><td><code>一時的狂気</code>（<code>一時的</code> <code>狂気表</code>）<br><code>不定の狂気</code>（<code>不定</code> <code>長期的な狂気</code>）</td><td>著作権に配慮して Bot には入っていません。同じ名前の<a href="#mytable">マイ表</a>を作ると振れます（表の数に入りません）。まだ作っていないときは、作り方を案内します</td></tr>
       <tr><td><code>/ガチャ なにを:</code></td><td>おみくじ・占い・ごはん・色・日付からランダムに 1 つ</td></tr>
       <tr><td><code>おみくじ</code> <code>誕生日</code></td><td>おみくじ・ランダムな誕生日</td></tr>
     </tbody>
@@ -214,8 +212,11 @@
   </ol>
   <ul class="pts">
     <li>表は「作った人のもの」です。マイアプリに追加すれば、Bot のいないサーバーや DM でも振れます。</li>
-    <li><code>一時的狂気</code> <code>不定の狂気</code> <code>冬の狂気</code> <code>おみくじ</code> <code>誕生日</code> と同じ名前にすると、組み込みの表の代わりにマイ表が振られます（ハウスルールの狂気表などに）。</li>
+    <li><code>冬の狂気</code> <code>おみくじ</code> <code>誕生日</code> と同じ名前にすると、組み込みの表の代わりにマイ表が振られます（ハウスルールの表などに）。</li>
+    <li><b>一時的狂気・不定の狂気</b>は、著作権に配慮して Bot に入れていません。マイ表の画面の「「一時的狂気」の型で作る」「「不定の狂気」の型で作る」から、空欄の型にルールブックの内容を入力してください。この 2 つは<b>表の数に入らず</b>、無料でも 1 項目 1,000 字まで入れられます。できた表は <code>一時的狂気</code> <code>不定の狂気</code> と書き込むと振れます。</li>
+    <li>ルールブックをお持ちの方は、マイ表の画面の「ルールブックのクイズに答えて、既定の表を使う」から、ルールブックに関するクイズに答えると、<b>用意してある既定の表</b>をそのまま使えます（一度正解すれば、次からは聞きません）。既定の表は、あなたの表の容量を使いません。</li>
     <li>項目の頭に <code>【秘】</code> を付けると、その項目が出たときは結果が振った人にだけ届きます。<code>||ここ||</code> で囲めば、その部分だけを伏せられます。届け方は<a href="#secret">秘匿ロール</a>の設定と同じです。</li>
+    <li>表ごとに「<b>シークレットの結果を公開できる人</b>」を選べます。「振った人」（今までどおり）か、「表を作った人だけ」です。表を作った人だけにすると、振った人は結果を見られますが公開はできず、作った人が「👁 結果を見る」で確かめてから「🔓 公開する」で公開します（KP が作った表で、プレイヤーに公開させたくないときに）。</li>
     <li>結果に <code>@サーバー主</code> と書くと、表を作った人に通知が届きます。</li>
     <li>同じサーバーに、同じ名前の表を 2 つ設定することはできません。</li>
   </ul>
@@ -348,7 +349,6 @@
     <tbody>
       <tr><td><code>/ダイス 式: システム:</code></td><td>ダイス・計算（<a href="#dice">2</a>）。「システム」で BCDice のシステムを選べます（<a href="#bcdice">4</a>）</td></tr>
       <tr><td><code>/シークレット 内容:</code></td><td>秘匿ロール・秘密のメッセージ（<a href="#secret">3</a>）</td></tr>
-      <tr><td><code>/狂気表 どの表:</code></td><td>CoC の狂気表（<a href="#tables">5</a>）</td></tr>
       <tr><td><code>/ガチャ なにを:</code></td><td>おみくじ・占い・ごはん・色・日付（<a href="#tables">5</a>）</td></tr>
       <tr><td><code>/チョイス 候補:</code> <code>/投票 選択肢:</code> <code>/代弁 内容:</code></td><td>選ぶ・投票・代弁（<a href="#tables">5</a>）</td></tr>
       <tr><td><code>/マイ表 表: 回数:</code></td><td>マイ表を振る（<a href="#mytable">6</a>）</td></tr>
@@ -382,7 +382,7 @@
     <a class="btn sub" href="https://macchan.onrender.com/terms" target="_blank" rel="noopener">利用規約</a>
     <a class="btn sub" href="https://macchan.onrender.com/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>
   </div>
-  <p class="updated">最終更新：2026-11-22</p>
+  <p class="updated">最終更新：2026-12-01</p>
 </section>
 </main>
 </div>

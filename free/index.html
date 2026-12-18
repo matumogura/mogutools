@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料で使えるTRPGツール・拡張機能まとめ｜mogutools</title>
+<meta name="description" content="TRPG の準備・日程調整・セッションに使える、無料のツールと Chrome 拡張機能のまとめです。キパハブ（Web 版・体験版）、卓日和、Macchan Bot、CCDial、事前チェックシートなど。">
+<meta property="og:title" content="無料で使えるTRPGツール・拡張機能まとめ">
+<meta property="og:description" content="準備・日程調整・セッションに。どこまで無料で使えるかも、ひと目で分かります。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matumogura.github.io/mogutools/free/">
+<meta property="og:image" content="https://matumogura.github.io/mogutools/free/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d8eff7">
+<link rel="canonical" href="https://matumogura.github.io/mogutools/free/">
+<link rel="icon" href="../img/mogura.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 色・字・部品はトップページ（../index.html）とそろえる */
+:root{
+  --sky:#d8eff7; --cream:#fff8ec; --sun:#ffd45c; --soil:#f3e1c5; --soil2:#e9cfa6; --deep:#c9a07a;
+  --ink:#2e3a5e; --ink2:#535d7e; --bark:#3f2a1d;
+  --free:#bfe8d8; --base:#ffe08a; --trial:#fbd0dd;
+  --font:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:500 16px/1.75 var(--font);letter-spacing:.03em;background:var(--cream);-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em}
+h1,h2,h3,p{word-break:auto-phrase}
+h1,h2,h3{text-wrap:balance}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:12px}
+.in{max-width:1120px;margin:0 auto}
+
+.head{background:linear-gradient(180deg,var(--sky),#eef8fb);padding:0 16px;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{font-weight:900;font-size:22px;line-height:1;text-decoration:none}
+.top .back{font-weight:700;font-size:15px}
+.head h1{font-weight:900;font-size:clamp(30px,4.6vw,50px);line-height:1.35;margin:26px 0 10px}
+.head .lead{margin:0;font-weight:700;color:var(--ink2);font-size:clamp(15px,1.6vw,18px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:22px 0 0;padding:0;font-size:14px;font-weight:700}
+.legend li{display:flex;align-items:center;gap:8px}
+.ground{display:block;width:calc(100% + 32px);margin:8px -16px -1px;height:clamp(44px,7vw,90px)}
+
+.tag{flex:none;display:inline-block;padding:3px 12px;border-radius:999px;font-weight:900;font-size:13px;line-height:1.6;white-space:nowrap}
+.tag.free{background:var(--free)} .tag.base{background:var(--base)} .tag.trial{background:var(--trial)}
+
+.main{padding:8px 16px 56px}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.filter button{font:inherit;font-weight:700;font-size:15px;line-height:1.4;color:var(--ink);padding:10px 18px;border:0;border-radius:999px;background:#fff;box-shadow:0 3px 0 rgba(46,58,94,.12);cursor:pointer}
+.filter button:hover{background:var(--sky)}
+.filter button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:0 3px 0 #1d2645}
+
+.group{margin-top:44px}
+.group>h2{font-weight:900;font-size:clamp(22px,2.6vw,28px);line-height:1.4;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.card{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 28px rgba(46,58,94,.1);scroll-margin-top:16px}
+.card.half{grid-column:span 3}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;align-items:center}
+.pic{background:var(--tint);padding:14px 14px 0}
+.pic img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:16px 16px 0 0}
+.wide .pic{padding:22px;height:100%;display:flex;align-items:center}
+.wide .pic img{border-radius:16px;box-shadow:0 10px 26px rgba(46,58,94,.14);aspect-ratio:1300/800}
+.txt{flex:1;display:flex;flex-direction:column;padding:18px 20px 22px}
+.wide .txt{padding:26px 30px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;font-size:13px;font-weight:700;color:var(--ink2)}
+.meta .tag{color:var(--ink)}
+.name{display:flex;align-items:center;gap:12px;margin:14px 0 8px}
+.name img,.name svg{width:44px;height:44px;border-radius:12px;flex:none}
+.name h3{font-weight:900;font-size:21px;line-height:1.35;margin:0;min-width:0}
+.name small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+.wide .name img{width:60px;height:60px;border-radius:17px}
+.wide .name h3{font-size:30px}
+.what{margin:0 0 12px;font-weight:700;font-size:16px;line-height:1.65}
+.wide .what{font-size:19px}
+.scope{margin:0 0 18px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.scope b{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:15px;line-height:1.5;box-shadow:0 4px 0 #1d2645;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 #1d2645}
+.btn.sub{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(46,58,94,.3)}
+.btn.sub:hover{background:var(--cream);transform:none}
+
+.foot{background:linear-gradient(180deg,var(--soil),var(--soil2));color:var(--bark);padding:36px 16px 40px;text-align:center}
+.foot h2{font-weight:900;font-size:clamp(21px,2.6vw,27px);line-height:1.4;margin:0 0 16px}
+.foot .btns{justify-content:center}
+.foot .btn.sub{box-shadow:none}
+.foot small{display:block;margin-top:24px;font-size:13px;line-height:1.8}
+
+/* しぼったときは、まとまりをほどいて2列に並べる */
+.flat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.flat .filter{grid-column:1/-1;margin-bottom:10px}
+.flat .group,.flat .cards{display:contents}
+.flat .group>h2{display:none}
+.flat .card:not(.wide){grid-column:span 3}
+
+@media (min-width:641px) and (max-width:960px){
+  .in:not(.flat) .card.last{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .in:not(.flat) .card.last .pic{height:100%;padding:18px;display:flex;align-items:center}
+  .in:not(.flat) .card.last .pic img{border-radius:16px}
+}
+@media (max-width:960px){
+  .card,.card.half{grid-column:span 3}
+  .card.wide{grid-template-columns:minmax(0,1fr)}
+  .wide .pic{padding:14px 14px 0}
+  .wide .pic img{border-radius:16px 16px 0 0;box-shadow:none}
+}
+@media (max-width:640px){
+  body{font-size:15px;letter-spacing:.02em}
+  .head h1{margin-top:10px}
+  .cards{gap:16px}
+  .card,.card.half,.flat .card:not(.wide){grid-column:1/-1}
+  .flat{gap:16px}
+  .txt,.wide .txt{padding:16px 16px 20px}
+  .wide .name h3{font-size:25px}
+  .wide .what{font-size:17px}
+  .group{margin-top:34px}
+  .btn{flex:1 1 auto}
+  .filter button{font-size:14px;padding:9px 14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="in">
+    <nav class="top" aria-label="サイト">
+      <a class="logo" href="../">mogutools</a>
+      <a class="back" href="../">すべてのツール</a>
+    </nav>
+    <h1>無料で使えるTRPGツール</h1>
+    <p class="lead">卓の準備から、日程調整、セッション当日まで。</p>
+    <ul class="legend" aria-label="札の意味">
+      <li><span class="tag free">完全無料</span>ぜんぶ無料</li>
+      <li><span class="tag base">基本無料</span>有料プランもあり</li>
+      <li><span class="tag trial">体験版</span>無料でお試し</li>
+    </ul>
+  </div>
+  <svg class="ground" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#cfe8b9" d="M0 62C240 12 480 12 720 52S1200 102 1440 42V120H0Z"/>
+    <path fill="#fff8ec" d="M0 92C300 44 560 112 860 82S1260 44 1440 82V120H0Z"/>
+  </svg>
+</header>
+
+<main class="main">
+  <div class="in" id="list">
+    <div class="filter" id="filter" role="group" aria-label="使う場所でしぼる">
+      <button type="button" data-f="" aria-pressed="true">すべて</button>
+      <button type="button" data-f="ext" aria-pressed="false">Chrome 拡張機能</button>
+      <button type="button" data-f="web" aria-pressed="false">ブラウザ</button>
+      <button type="button" data-f="discord" aria-pressed="false">Discord</button>
+    </div>
+
+    <section class="group" aria-labelledby="g1">
+      <h2 id="g1">卓を準備する</h2>
+      <div class="cards">
+        <article class="card wide" id="kipahub" data-k="web" style="--tint:#f3ecfb">
+          <div class="pic"><img src="../kipahub/guide/img/home.webp" alt="キパハブのホーム画面。次の卓、カレンダー、これまでの卓の記録が並んでいる" width="1300" height="800"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag trial">体験版</span><span>ブラウザ・Windows</span></div>
+            <div class="name"><img src="../img/kipahub.png" alt=""><h3>キパハブ<small>旧 キパビュー</small></h3></div>
+            <p class="what">シナリオも、卓の予定も、探索者も、ひとつの場所に。</p>
+            <p class="scope"><b>無料の範囲：</b>サンプル 2 本と、自分のシナリオ 3 本まで（入れ替えできます）。<br>Web 版はスマホ・iPad でも開けて、本文はクリックでコピー。Windows 版はココフォリアへ直接送れます。</p>
+            <div class="btns">
+              <a class="btn" href="https://kp-viewer.pages.dev/" target="_blank" rel="noopener">Web 版を開く</a>
+              <a class="btn sub" href="https://apps.microsoft.com/detail/9NQ1XQCCXHS6" target="_blank" rel="noopener">Windows 体験版</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="scenario-link" data-k="ext" style="--tint:#fbe9f1">
+          <div class="pic"><img src="img/scenario-link.jpg" alt="商品の一覧で、ダウンロード済みの作品が色の線で囲まれている見本の画面" width="880" height="495" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag free">完全無料</span><span>Chrome 拡張機能</span></div>
+            <div class="name"><img src="img/scenario-link-icon.png" alt=""><h3>キパハブ シナリオ連携</h3></div>
+            <p class="what">BOOTH で、ダウンロード済みの作品がひと目で分かる。</p>
+            <p class="scope">BOOTH Library Manager だけでも使えます。キパハブのアプリがあれば、本棚への保存も。</p>
+            <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/hcgpgcikjgjhmdlgcgodfhapceeeajhn" target="_blank" rel="noopener">Chrome に追加</a></div>
+          </div>
+        </article>
+
+        <article class="card" id="jizen" data-k="web" style="--tint:#fde7ee">
+          <div class="pic"><img src="../img/jizen-shot.jpg" alt="事前チェックシート。PL が記入し、KP へ提出し、KP が集約する" width="1800" height="945" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag free">完全無料</span><span>ブラウザ</span></div>
+            <div class="name"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff5a36"/><rect x="15" y="12" width="34" height="42" rx="6" fill="#fff"/><rect x="25" y="8" width="14" height="8" rx="3" fill="#2e3a5e"/><path d="M21 27l3 3 5-6M21 40l3 3 5-6" fill="none" stroke="#ff5a36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="#2e3a5e"><rect x="33" y="26" width="10" height="3" rx="1.5"/><rect x="33" y="39" width="10" height="3" rx="1.5"/></g></svg><h3>事前チェックシート</h3></div>
+            <p class="what">苦手・NG・好みを、卓の前に共有する。</p>
+            <p class="scope">PL が答えて、KP がまとめて確認できます。</p>
+            <div class="btns">
+              <a class="btn" href="https://matumogura.github.io/mogu-house-rules/check.html" target="_blank" rel="noopener">PL：答える</a>
+              <a class="btn sub" href="https://matumogura.github.io/mogu-house-rules/check-kp.html" target="_blank" rel="noopener">KP：集計する</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card last" id="ugoki" data-k="web" style="--tint:#ffe9e0">
+          <div class="pic"><img src="../img/ugoki-shot.jpg" alt="うごき画像メーカーで、炎の動画の黒い背景を透明にしている画面" width="1088" height="732" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag free">完全無料</span><span>ブラウザ</span></div>
+            <div class="name"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ff8f7a"/><rect x="12" y="16" width="40" height="32" rx="7" fill="#fff"/><path d="M27 24.5v15l12.5-7.5z" fill="#2e3a5e"/><path d="M50 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffd45c"/></svg><h3>うごき画像メーカー</h3></div>
+            <p class="what">動画を、ココフォリアで動く画像にする。</p>
+            <p class="scope">黒い背景を抜いて、1MB に収まるように自動で調整します。</p>
+            <div class="btns"><a class="btn" href="../ugoki/">使ってみる</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="g2">
+      <h2 id="g2">日程を決める</h2>
+      <div class="cards">
+        <article class="card half" id="hiyori" data-k="web discord" style="--tint:#e3f2f6">
+          <div class="pic"><img src="img/hiyori.jpg" alt="卓日和。みんなの空いている日が表で分かり、日程が決まる" width="1000" height="525" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag base">基本無料</span><span>ブラウザ・Discord</span></div>
+            <div class="name"><img src="../img/hiyori-icon.png" alt=""><h3>卓日和<small>たくびより</small></h3></div>
+            <p class="what">全員がそろう日を見つける。メンバー募集もできる。</p>
+            <p class="scope"><b>無料の範囲：</b>日程調整 10 件、1 件につき 10 人まで。作る人は Discord でログイン、答える人はログイン不要です。</p>
+            <div class="btns">
+              <a class="btn" href="https://macchan.onrender.com/sched/" target="_blank" rel="noopener">卓日和を開く</a>
+              <a class="btn sub" href="../macchan/guide/hiyori.html">使い方</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card half" id="hiyori-assist" data-k="ext" style="--tint:#e0f1ea">
+          <div class="pic"><img src="../img/hiyori-shot.jpg" alt="日程入力アシストで、候補日に ○ △ × をまとめて入れた画面" width="1210" height="903" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag free">完全無料</span><span>Chrome 拡張機能</span></div>
+            <div class="name"><img src="../img/hiyori-icon.png" alt=""><h3>卓日和 日程入力アシスト</h3></div>
+            <p class="what">カレンダーの予定から、○△× をまとめて入れる。</p>
+            <p class="scope">伝助・調整さん・デイコードでもそのまま使えます。フリーカレンダーと Google カレンダーに対応。</p>
+            <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/jcgcilbchcalkahfbdohdkcmlfjennab" target="_blank" rel="noopener">Chrome に追加</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="group" aria-labelledby="g3">
+      <h2 id="g3">卓の当日・ふだん使い</h2>
+      <div class="cards">
+        <article class="card" id="macchan" data-k="discord" style="--tint:#eaf3dc">
+          <div class="pic"><img src="../img/macchan-shot.jpg" alt="Discord で Macchan Bot を使ってダイスを振った画面" width="1280" height="720" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag base">基本無料</span><span>Discord</span></div>
+            <div class="name"><img src="../img/macchan.png" alt=""><h3>Macchan Bot</h3></div>
+            <p class="what">Discord でダイスを振る。探索者も作れる。</p>
+            <p class="scope"><b>無料の範囲：</b>ダイス・各種表・探索者作成など、基本の機能すべて。</p>
+            <div class="btns">
+              <a class="btn" href="https://macchan.onrender.com/invite" target="_blank" rel="noopener">Discord に追加</a>
+              <a class="btn sub" href="../macchan/guide/">使い方</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="ccdial" data-k="ext" style="--tint:#ddf3ea">
+          <div class="pic"><img src="img/ccdial.jpg" alt="CCDial の新しいタブ。最近のココフォリアの部屋がスクリーンショットで並ぶ" width="880" height="495" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag free">完全無料</span><span>Chrome 拡張機能</span></div>
+            <div class="name"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2a2a2e"/><rect x="12" y="12" width="18" height="18" rx="4.5" fill="#e5534b"/><g fill="#f4f1ec"><rect x="34" y="12" width="18" height="18" rx="4.5"/><rect x="12" y="34" width="18" height="18" rx="4.5"/><rect x="34" y="34" width="18" height="18" rx="4.5"/></g></svg><h3>CCDial</h3></div>
+            <p class="what">遊んだココフォリアの部屋に、ワンクリックで戻る。</p>
+            <p class="scope">部屋のスクリーンショットが、新しいタブに自動で並びます。</p>
+            <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/jpmdnmkfleeanlfpdceolancpdefpmon" target="_blank" rel="noopener">Chrome に追加</a></div>
+          </div>
+        </article>
+
+        <article class="card last" id="xcolumns" data-k="ext" style="--tint:#f1ecfa">
+          <div class="pic"><img src="img/xcolumns.jpg" alt="Xカラムビューアで、4 つのアカウントの投稿を横に並べた見本の画面" width="880" height="495" loading="lazy"></div>
+          <div class="txt">
+            <div class="meta"><span class="tag free">完全無料</span><span>Chrome 拡張機能</span></div>
+            <div class="name"><img src="img/xcolumns-icon.png" alt=""><h3>Xカラムビューア</h3></div>
+            <p class="what">好きな X のアカウントを、横に並べて見る。</p>
+            <p class="scope">30 列まで。「TRPG 仲間」などのグループにして、すぐ切り替えられます。</p>
+            <div class="btns"><a class="btn" href="https://chromewebstore.google.com/detail/mbambilckdjjkhojeiacpopinngagnkn" target="_blank" rel="noopener">Chrome に追加</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <h2>こまったら、Discord へどうぞ。</h2>
+  <div class="btns">
+    <a class="btn" href="https://discord.gg/h3uGnbw7Nj" target="_blank" rel="noopener">Discord サーバーに入る</a>
+    <a class="btn sub" href="../">ほかのツールも見る</a>
+  </div>
+  <small>どのツールも個人制作の非公式ツールです。ココフォリア・Discord・BOOTH・X などの公式とは関係ありません。<br>© mogumogura</small>
+</footer>
+
+<script>
+/* 使う場所でしぼる。free/#ext のように開くと、はじめからしぼった状態になる（拡張機能だけ紹介したいとき用） */
+(()=>{
+  const btns=[...document.querySelectorAll('#filter button')], groups=[...document.querySelectorAll('.group')];
+  const set=f=>{
+    btns.forEach(b=>b.setAttribute('aria-pressed', b.dataset.f===f));
+    document.getElementById('list').classList.toggle('flat',!!f);
+    groups.forEach(g=>{
+      let n=0;
+      g.querySelectorAll('.card').forEach(c=>{ c.hidden=!!f && !c.dataset.k.split(' ').includes(f); if(!c.hidden) n++; });
+      g.hidden=!n;
+    });
+  };
+  const fromHash=()=>{ const h=location.hash.slice(1); if(btns.some(b=>b.dataset.f && b.dataset.f===h)) set(h); };
+  btns.forEach(b=>b.addEventListener('click',()=>{ set(b.dataset.f); history.replaceState(null,'',b.dataset.f?'#'+b.dataset.f:location.pathname); }));
+  addEventListener('hashchange',fromHash); fromHash();
+})();
+</script>
+</body>
+</html>
